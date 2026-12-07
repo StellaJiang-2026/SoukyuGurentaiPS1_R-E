@@ -67,3 +67,35 @@ void DelayAndClearPadIrq_07d8(int target, int timeout_shift) {
     }
 }
 ```
+再简化
+```c
+extern void JumpToBiosB0_Puts_d668(const char *message);
+extern void ChangeClearPAD(int value);
+extern void ChangeClearRCnt(int counter, int value);
+
+// 原名：dword_80047D04
+extern volatile int g_vsync_count;
+
+// 原名：aVsyncTimeout
+extern const char g_vsync_timeout_message[]; // "VSync: timeout\n"
+
+// VSync 延时等待超时后，清除手柄 PAD 和根计数器 RCnt 中断
+void DelayAndClearPadIrq_07d8(int target, int timeout_shift) {
+    volatile int timeout = timeout_shift << 15;
+
+    if (g_vsync_count >= target) {
+        return;
+    }
+
+    do {
+        timeout = timeout - 1;
+
+        if (timeout == -1) {
+            JumpToBiosB0_Puts_d668(g_vsync_timeout_message);
+            ChangeClearPAD(0);
+            ChangeClearRCnt(3, 0);
+            return;
+        }
+    } while (g_vsync_count < target);
+}
+```
