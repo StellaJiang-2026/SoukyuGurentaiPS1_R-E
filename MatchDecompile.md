@@ -1,7 +1,7 @@
 # func_800307D8
-95.79%匹配度原代码,唯一的问题就是addiu被填在jal之前，没有填在延迟槽里。
+95%匹配度原代码,仅有一条指令的顺序有问题，lui指令。
 ```c
-extern int func_8003D668(char[]);
+extern int func_8003D668(const char *);
 extern void func_8003D900(int);
 extern void func_8003D920(int, int);
 
