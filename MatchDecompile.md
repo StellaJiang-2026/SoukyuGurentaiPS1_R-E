@@ -1,4 +1,4 @@
-# func_800307D8
+# void DelayAndClearPadAndRCntIrq_07d8(int target, int timeout_shift)
 95%匹配度原代码,仅有一条指令的顺序有问题，lui指令。
 ```c
 extern void JumpToBiosB0_Puts_d668(const char *message);
