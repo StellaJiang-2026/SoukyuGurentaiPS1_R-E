@@ -1,31 +1,26 @@
 # func_800307D8
-94.21%匹配度原代码
+95.79%匹配度原代码,唯一的问题就是addiu被填在jal之前，没有填在延迟槽里。
 ```c
-extern void func_8003D668(int *);
+extern int func_8003D668(char *);
 extern void func_8003D900(int);
 extern void func_8003D920(int, int);
 
 extern int D_80011268;
-extern int D_80047D04;
+extern volatile int D_80047D04;
 
-void func_800307D8(int target, int timeout_shift) {
-    volatile int timeout_storage = timeout_shift << 15;
+void func_800307D8(int target, int timeout_shift)
+{
+    volatile int timeout_storage;
 
-    if (D_80047D04 >= target) {
-        return;
-    }
+    timeout_storage = timeout_shift << 15;
 
-    for (;;) {
-        timeout_storage = timeout_storage - 1;
+    while (D_80047D04 < target) {
+        --timeout_storage;
 
         if (timeout_storage == -1) {
             func_8003D668(&D_80011268);
             func_8003D900(0);
             func_8003D920(3, 0);
-            return;
-        }
-
-        if (D_80047D04 >= target) {
             return;
         }
     }
@@ -47,12 +42,9 @@ extern const char g_vsync_timeout_message[]; // "VSync: timeout\n"
 void DelayAndClearPadAndRCntIrq_07d8(int target, int timeout_shift) {
     volatile int timeout = timeout_shift << 15;
 
-    if (g_vsync_count >= target) {
-        return;
-    }
-
-    do {
-        timeout = timeout - 1;
+    while (g_vsync_count < target)
+    {
+        --timeout;
 
         if (timeout == -1) {
             JumpToBiosB0_Puts_d668(g_vsync_timeout_message);
@@ -60,6 +52,6 @@ void DelayAndClearPadAndRCntIrq_07d8(int target, int timeout_shift) {
             ChangeClearRCnt(3, 0);
             return;
         }
-    } while (g_vsync_count < target);
+    }
 }
 ```
