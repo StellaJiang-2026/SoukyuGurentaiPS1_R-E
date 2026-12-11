@@ -7,8 +7,6 @@ extern void ChangeClearRCnt(int counter, int value);
 
 extern volatile int g_vsync_count;
 
-extern const char g_vsync_timeout_message[16]="VSync: timeout\n";
-
 // VSync 延时等待超时后，清除手柄 PAD 和根计数器 RCnt 中断
 void DelayAndClearPadAndRCntIrq_07d8(int target, int timeout_shift) {
     volatile int timeout = timeout_shift << 15;
@@ -18,7 +16,7 @@ void DelayAndClearPadAndRCntIrq_07d8(int target, int timeout_shift) {
         --timeout;
 
         if (timeout == -1) {
-            JumpToBiosB0_Puts_d668(g_vsync_timeout_message);
+            JumpToBiosB0_Puts_d668("VSync: timeout\n");
             ChangeClearPAD(0);
             ChangeClearRCnt(3, 0);
             return;
