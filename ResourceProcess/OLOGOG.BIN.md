@@ -14,3 +14,4 @@
           iVar5 = DAT_8004e200;
           *(undefined4 *)(iVar6 + 900) = 1;
 ```
+ FUN_8001cdf0(&g_GlobalBinBuffer_80155060,0);//夹在两个LoadFileFromCD之间，所以g_GlobalBinBuffer必须在cdf0消费
