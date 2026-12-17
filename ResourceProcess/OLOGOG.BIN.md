@@ -13,4 +13,4 @@
           iVar6 = FUN_8001bc70(&DAT_801562a4,8);
           iVar5 = DAT_8004e200;
           *(undefined4 *)(iVar6 + 900) = 1;
-```c
+```
